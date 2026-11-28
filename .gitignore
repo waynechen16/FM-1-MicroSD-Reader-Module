@@ -1,0 +1,21 @@
+# Local archive (old variants, backups, unused exports) - not published
+_archive/
+
+# KiCad backups, locks, caches and per-user state
+*-backups/
+.mcp-backups/
+*.lck
+~*.lck
+fp-info-cache
+*.kicad_prl
+*.bak
+*-bak
+_autosave-*
+\#auto_saved_files\#
+*_drc_violations.json
+*.kicad_sch-bak
+*.kicad_pcb-bak
+
+# OS
+.DS_Store
+Thumbs.db
