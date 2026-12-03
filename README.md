@@ -59,7 +59,8 @@ Open `hardware/FM-1 SD card module.kicad_pro` in KiCad. The project libraries ar
 ## Fabrication
 
 - PCB: upload `fabrication/FM-1_SD_PCB_gerber.zip` to JLCPCB (2 layers, 1.6 mm, ENIG recommended, avoid white solder mask).
-- Assembly: hand-soldered; see `fabrication/FM-1_SD_BOM.csv`.
+- Assembly: hand-soldered; see `fabrication/FM-1_SD_BOM.csv`, or open `docs/FM-1_SD_ibom.html` (interactive BOM: click a row to see where the parts go, tick them off as you place them).
+  Regenerate with `tools/kicad2ibom.py` (needs `pip install InteractiveHtmlBom jsonschema`; no KiCad/pcbnew required).
 
 ## BOM
 
