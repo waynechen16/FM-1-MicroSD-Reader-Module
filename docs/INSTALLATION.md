@@ -23,7 +23,7 @@ Solder the six **30 AWG (`< 0.5 mm` OD)** single-core wires to the front side of
 
 | Module `J4` pad | Silkscreen | FM-1 front mainboard tap point | MCU / LCD signal |
 |---|---|---|---|
-| `J4-1` (square) | `CS` | **`J12` Pin 3** (3rd pin from right on bottom row) | `PC7` (LCD `/CS`) |
+| `J4-1` (square) | `CS` | **`J12` Pin 3** (white silkscreen dot marks Pin 1) | `PC7` (LCD `/CS`) |
 | `J4-2` | `MOSI` | **`C106` upper pin** (non-GND side) | `PC10` (SPI MOSI) |
 | `J4-3` | `GND` | **`U2` Pin 8** (bottom-right pin of `U2`) | System GND |
 | `J4-4` | `SCK` | **`C105` lower pin** (non-GND side) | `PC9` (SPI SCK) |

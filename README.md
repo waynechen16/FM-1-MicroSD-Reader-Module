@@ -54,13 +54,8 @@ Hold the module component-side up with the microSD slot facing the top edge. The
 ### Practical soldering notes
 
 1. **Measure 3.3 V first:** With the FM-1 powered on, measure `U2 pin 16` against `U2 pin 8 (GND)`. It must read **~3.3 V**. If your board revision reads ~5 V there, tap 3.3 V from another point that has continuity to main MCU pin 28 (`IOVDD`). Power off and disconnect USB/battery before soldering.
-2. **Identify J12 Pin 1:** `J12` is a 10-pin 0.5 mm pitch FPC connector. Look for the **solid white silkscreen dot** next to the Pin 1 end (opposite the `R73` 68 Ω backlight resistor / `C2` end). Confirm with a multimeter in continuity mode:
-   - `J12-1` ↔ GND
-   - `J12-2` ↔ `C82` outer pad
-   - `J12-3` ↔ `PC7` (LCD `/CS`, tap target — sits right between Pin 2 and Pin 4)
-   - `J12-4` ↔ `C105` outer pad
-   - `J12-5` ↔ `C106` outer pad
-3. **Verify "outer pad" on `C82`, `C105`, `C106`:** Each filter capacitor has one pad tied to GND and one pad on the LCD signal line. Always beep-test both ends before soldering — solder to the side that does **not** beep to GND and **does** beep to `J12-2 / 4 / 5`.
+2. **Identify J12 Pin 1:** `J12` is a 10-pin 0.5 mm pitch FPC connector — the end marked with the **solid white silkscreen dot** is Pin 1 (count to Pin 3 as marked in the photo above).
+3. **Verify the signal pad on `C82`, `C105`, `C106`:** Each filter capacitor has one pad tied to GND and one pad on the LCD signal line. Beep-test both ends before soldering and solder to the side that does **not** beep to GND (as marked in the photo above).
 4. **Alternative tap for `J12-3`:** Because `J12` is 0.5 mm pitch, you may prefer tracing `J12-3` with a multimeter to an accessible via or open copper trace (gently scraping solder mask) instead of soldering directly to the FPC leg.
 5. **Wire & strain relief:** Keep wires as short as possible (30 AWG or thin magnet wire for the first ~1 cm from delicate pads). Immediately tack wires down with **Kapton tape** to prevent lifting SMD pads, and insulate the back of the SD module before closing the enclosure.
 6. **Power-off short check (mandatory):** Before applying power, check continuity on `J4`:
