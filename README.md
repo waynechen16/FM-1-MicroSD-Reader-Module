@@ -42,23 +42,21 @@ Hold the module component-side up with the microSD slot facing the top edge. The
 
 ![FM-1 Front Mainboard Tap Points](docs/images/front_tap_points_annotated.jpg)
 
-| J4 pad (top → bottom) | Silkscreen | FM-1 mainboard tap point | MCU / LCD signal | Continuity check |
-|---|---|---|---|---|
-| 1 (square) | `CS` | **J12-3** (3rd pin from right) | PC7 (LCD `/CS`) | Beeps to J12 pin 3, open to GND |
-| 2 | `MOSI` | **C106** upper pin (outer pad) | PC10 (LCD MOSI) | Beeps to J12 pin 5, open to GND |
-| 3 | `GND` | **U2 pin 8** | GND | Beeps to mainboard GND |
-| 4 | `SCK` | **C105** lower pin (outer pad) | PC9 (LCD CLK) | Beeps to J12 pin 4, open to GND |
-| 5 | `3V3` | **U2 pin 16** (**measure first**) | +3.3 V | Must read **~3.3 V** powered on |
-| 6 | `MISO` | **C82** upper pin (outer pad) | PC8 (LCD D/C) | Beeps to J12 pin 2, open to GND |
+| J4 pad (top → bottom) | Silkscreen | FM-1 mainboard tap point | MCU / LCD signal |
+|---|---|---|---|
+| 1 (square) | `CS` | **J12 Pin 3** (white dot marks Pin 1) | PC7 (LCD `/CS`) |
+| 2 | `MOSI` | **C106** upper pin | PC10 (LCD MOSI) |
+| 3 | `GND` | **U2 Pin 8** | GND |
+| 4 | `SCK` | **C105** lower pin | PC9 (LCD CLK) |
+| 5 | `3V3` | **U2 Pin 16** (**measure 3.3 V first**) | +3.3 V |
+| 6 | `MISO` | **C82** upper pin | PC8 (LCD D/C) |
 
 ### Practical soldering notes
 
 1. **Measure 3.3 V first:** With the FM-1 powered on, measure `U2 pin 16` against `U2 pin 8 (GND)`. It must read **~3.3 V**. If your board revision reads ~5 V there, tap 3.3 V from another point that has continuity to main MCU pin 28 (`IOVDD`). Power off and disconnect USB/battery before soldering.
-2. **Identify J12 Pin 1:** `J12` is a 10-pin 0.5 mm pitch FPC connector — the end marked with the **solid white silkscreen dot** is Pin 1 (count to Pin 3 as marked in the photo above).
-3. **Verify the signal pad on `C82`, `C105`, `C106`:** Each filter capacitor has one pad tied to GND and one pad on the LCD signal line. Beep-test both ends before soldering and solder to the side that does **not** beep to GND (as marked in the photo above).
-4. **Alternative tap for `J12-3`:** Because `J12` is 0.5 mm pitch, you may prefer tracing `J12-3` with a multimeter to an accessible via or open copper trace (gently scraping solder mask) instead of soldering directly to the FPC leg.
-5. **Wire & strain relief:** Keep wires as short as possible (30 AWG or thin magnet wire for the first ~1 cm from delicate pads). Immediately tack wires down with **Kapton tape** to prevent lifting SMD pads, and insulate the back of the SD module before closing the enclosure.
-6. **Power-off short check (mandatory):** Before applying power, check continuity on `J4`:
+2. **Alternative tap for `J12-3`:** Because `J12` is 0.5 mm pitch, you may prefer tracing `J12-3` to an accessible via or open copper trace (gently scraping solder mask) instead of soldering directly to the FPC leg.
+3. **Wire & strain relief:** Keep wires as short as possible (30 AWG or thin magnet wire for the first ~1 cm from delicate pads). Immediately tack wires down with **Kapton tape** to prevent lifting SMD pads, and insulate the back of the SD module before closing the enclosure.
+4. **Power-off short check (mandatory):** Before applying power, check continuity on `J4`:
    - `3V3` ↔ `GND` must **not** short.
    - `CS`, `MOSI`, `SCK`, `MISO` must **not** beep to `GND`.
 
