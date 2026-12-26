@@ -91,4 +91,4 @@ Solder the six **30 AWG (`< 0.5 mm` OD)** single-core wires to the front side of
 
 ---
 
-Back to [README.md](../README.md) for schematic details, BOM, FAT32 formatting, and `usbdisk` / `m-bootloader` verification instructions.
+Back to [README.md](../README.md) for [Hardware & BOM](../README.md#hardware), [Testing](../README.md#testing), and [Software (`m-bootloader` / `m-apps`)](../README.md#software).

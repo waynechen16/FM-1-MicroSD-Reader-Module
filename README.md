@@ -1,15 +1,16 @@
 # FM-1 SD Card Module
 
-A small microSD card add-on board for the **M-VAVE FM-1** pocket FM synthesizer (JieLi AC791N / AC7911B).
-It is mounted inside the FM-1 case and hand-wired to tap points on the FM-1 mainboard, sharing the
-existing LCD SPI bus so the unit can run apps and load firmware slots from a microSD card via
-[`m-bootloader`](https://github.com/jvitkauskas/m-bootloader) and [`m-apps`](https://github.com/jvitkauskas/m-apps).
+> **[Overview](#overview)** · **[Hardware](#hardware)** · **[Mechanical](#mechanical)** · **[Testing](#testing)** · **[Software](#software)** · **[Installation Guide](docs/INSTALLATION.md)** · **[Schematic PDF](docs/FM-1_SD_schematic.pdf)** · **[Interactive BOM](https://htmlpreview.github.io/?https://github.com/waynechen16/FM-1-MicroSD-Reader-Module/blob/main/docs/FM-1_SD_ibom.html)**
+
+## Overview
+
+A compact microSD card add-on board for the **M-VAVE FM-1** pocket FM synthesizer (JieLi AC791N / AC7911B). Mounted inside the FM-1 case and wired to six tap points on the mainboard, it shares the existing LCD SPI1 bus so the unit can run RAM apps and load firmware slots from a microSD card via [`m-bootloader`](https://github.com/jvitkauskas/m-bootloader) and [`m-apps`](https://github.com/jvitkauskas/m-apps).
 
 The entire development workflow — **schematic, PCB layout, Blender 3D drawings, fabrication package, and documentation** — was completed with **Antigravity**, with design reviews conducted through **Claude** via **MCP**.
 
-- **Revision:** 1.0 (2026.11, R9 updated to 10 kΩ in 2026.12)
-- **Status:** **Hardware verified on M-VAVE FM-1** (8 MHz SPI, 15 MB read/write with 0 CRC errors, 400–600 KB/s USB disk, stock LCD & `m-bootloader` SD boot verified)
-- **Tool:** KiCad 10
+- **Revision:** 1.0 (2026.11; `R9` updated to `10 kΩ` in 2026.12)
+- **Status:** **Hardware verified on M-VAVE FM-1** — 8 MHz SPI, ~15 MB read/write with 0 CRC errors, 400–600 KB/s USB Mass Storage, stock LCD & `m-bootloader` SD boot verified
+- **ECAD Tool:** KiCad 10
 
 ![FM-1 SD Card Module 3D Render (Hero)](docs/images/pcb_3d_hero.png)
 
@@ -17,88 +18,126 @@ The entire development workflow — **schematic, PCB layout, Blender 3D drawings
 |---|---|
 | ![microSD slot 3D render](docs/images/pcb_3d_slot.png) | ![Top-down 3D render](docs/images/pcb_3d_top.png) |
 
-## How it works
+---
 
-The SD card borrows the LCD's SPI1 bus:
+## Hardware
 
-| FM-1 signal | Used as | Notes |
+### Circuit architecture
+
+The microSD card borrows the LCD's SPI1 bus transparently without interfering with stock firmware:
+
+| FM-1 signal | Used as | Implementation |
 |---|---|---|
-| PC9 (LCD SCK) | SD CLK | 510 Ω series resistor (R2) |
-| PC10 (LCD MOSI) | SD CMD / DI | 470 Ω series resistor (R3) |
-| PC8 (LCD D/C) | SD DAT0 / DO (MISO) | through 74LVC1G125 tri-state buffer (U1) + 220 Ω (R1) |
-| PC7 (LCD /CS) | SD CS (inverted) | BSS138 inverter (Q1): LCD deselected = SD selected |
+| `PC9` (LCD SCK) | SD CLK | `510 Ω` series resistor (`R2`) |
+| `PC10` (LCD MOSI) | SD CMD / DI | `470 Ω` series resistor (`R3`) |
+| `PC8` (LCD D/C) | SD DAT0 / DO (MISO) | `74LVC1G125` tri-state buffer (`U1`) + `220 Ω` (`R1`) |
+| `PC7` (LCD `/CS`) | SD `/CS` (inverted) | `BSS138` inverter (`Q1`): LCD deselected = SD selected |
 
-- U1 drives the shared D/C line only while the card is selected, and releases it (Hi-Z) while the LCD is active.
-- DAT1, DAT2, DO and DI have 47 kΩ pull-ups (R5–R8), SD /CS has a 10 kΩ pull-up (R9) for faster rise time when releasing the bus, and R4 (47 kΩ) pulls LCD /CS low by default so the module stays isolated at power-on reset.
-- Signal integrity: signals fan out on B.Cu under the socket, with an unbroken F.Cu GND pour above them as the reference plane. SCK runs on its own row. J4 places GND between MOSI and SCK. The card decoupling caps (C1/C2) sit right at the card VDD pin.
+- `U1` drives the shared D/C line only while the SD card is selected, and tri-states (`Hi-Z`) whenever the LCD is active.
+- `DAT1`, `DAT2`, `DO`, and `DI` use `47 kΩ` pull-ups (`R5–R8`); `SD /CS` uses a `10 kΩ` pull-up (`R9`) for faster rise time when releasing the bus; `R4` (`47 kΩ`) pulls `LCD /CS` low at reset so the module remains isolated on power-up.
+- **Signal integrity:** Signals fan out on `B.Cu` under the socket beneath an unbroken `F.Cu` GND reference pour; `SCK` runs on its own row; `J4` places `GND` between `MOSI` and `SCK`; `C1/C2` sit directly at the card `VDD` pin.
 
-## Board
+### Board specifications
 
-- 32.5 × 20 mm, 2 layers, 1.6 mm, all parts on the top side, 0603 passives
-- microSD socket: **SOFNG TF-015** push-push (LCSC `C113206`); the card opening faces the long top edge
-- J4: 6 × 2.54 mm through-hole solder pads for wires to the FM-1 (no connector)
+- **Dimensions:** `32.5 × 20.0 mm`, 2 layers, `1.6 mm` FR-4, single-sided SMD assembly (`0603` passives)
+- **microSD socket:** **SOFNG TF-015** push-push (LCSC `C113206`), card opening facing the long edge
+- **Wire interface (`J4`):** `6 × 2.54 mm` through-hole solder pads for flying leads (no header)
 
-## Wiring guide (J4 to FM-1 mainboard)
+### Mainboard tap points & soldering
 
-Hold the module component-side up with the microSD slot facing the top edge. The six `J4` pads run top-to-bottom along the right edge. **Always match the silkscreen labels, not a bare list order:**
+Hold the module component-side up with the microSD slot facing the top edge (`J4` runs top-to-bottom along the right edge). **Always match silkscreen labels:**
 
 ![FM-1 Front Mainboard Tap Points](docs/images/front_tap_points_annotated.jpg)
 
-| J4 pad (top → bottom) | Silkscreen | FM-1 mainboard tap point | MCU / LCD signal |
+| `J4` pad (top → bottom) | Silkscreen | FM-1 mainboard tap point | MCU / LCD signal |
 |---|---|---|---|
-| 1 (square) | `CS` | **J12 Pin 3** (white dot marks Pin 1) | PC7 (LCD `/CS`) |
-| 2 | `MOSI` | **C106** upper pin | PC10 (LCD MOSI) |
-| 3 | `GND` | **U2 Pin 8** | GND |
-| 4 | `SCK` | **C105** lower pin | PC9 (LCD CLK) |
-| 5 | `3V3` | **U2 Pin 16** (**measure 3.3 V first**) | +3.3 V |
-| 6 | `MISO` | **C82** upper pin | PC8 (LCD D/C) |
+| 1 (square) | `CS` | **`J12` Pin 3** (white dot marks Pin 1) | `PC7` (LCD `/CS`) |
+| 2 | `MOSI` | **`C106` upper pin** | `PC10` (LCD MOSI) |
+| 3 | `GND` | **`U2` Pin 8** | GND |
+| 4 | `SCK` | **`C105` lower pin** | `PC9` (LCD CLK) |
+| 5 | `3V3` | **`U2` Pin 16** (**measure 3.3 V first**) | +3.3 V |
+| 6 | `MISO` | **`C82` upper pin** | `PC8` (LCD D/C) |
 
-### Practical soldering notes
+**Practical soldering notes:**
+1. **Measure 3.3 V first:** Power on the FM-1 and verify `U2 Pin 16` reads **~3.3 V** against `U2 Pin 8 (GND)` (if a board revision reads ~5 V, tap a 3.3 V point with continuity to MCU pin 28 `IOVDD`). Disconnect USB and battery before soldering.
+2. **Soldering `J12 Pin 3` directly (the trickiest joint):** This `0.5 mm` pitch FPC leg is the most delicate solder point in the build; soldering directly to the pin is still safer than scraping the ultra-fine traces near the CPU. Apply flux first, pre-tin the 30 AWG wire tip with `< 1 mm` of exposed copper, approach from the outer/bottom edge of the pad (away from the plastic housing) at ~300–320 °C, finish the joint in `< 1 s`, and immediately secure the wire with Kapton tape for strain relief.
+3. **Wire & strain relief:** Use **30 AWG single-core wire (`< 0.5 mm` OD)**, tack wires immediately with Kapton tape to protect SMD pads, and insulate the back of the SD module before closing the enclosure.
 
-1. **Measure 3.3 V first:** With the FM-1 powered on, measure `U2 pin 16` against `U2 pin 8 (GND)`. It must read **~3.3 V**. If your board revision reads ~5 V there, tap 3.3 V from another point that has continuity to main MCU pin 28 (`IOVDD`). Power off and disconnect USB/battery before soldering.
-2. **Soldering `J12 Pin 3` directly (the trickiest joint):** This 0.5 mm pitch FPC leg is the most delicate solder point in the build; soldering directly to the pin is still safer than scraping the ultra-fine traces near the CPU. Apply flux first, pre-tin the 30 AWG wire tip with `< 1 mm` of exposed copper, approach from the outer/bottom edge of the pad (away from the plastic housing) at ~300–320 °C, finish the joint in `< 1 s`, and immediately secure the wire with Kapton tape for strain relief.
-3. **Wire & strain relief:** Keep wires as short as possible (30 AWG or thin magnet wire for the first ~1 cm from delicate pads). Immediately tack wires down with **Kapton tape** to prevent lifting SMD pads, and insulate the back of the SD module before closing the enclosure.
-4. **Power-off short check (mandatory):** Before applying power, check continuity on `J4`:
-   - `3V3` ↔ `GND` must **not** short.
-   - `CS`, `MOSI`, `SCK`, `MISO` must **not** beep to `GND`.
+### Fabrication & BOM
 
-## Enclosure modification & mechanical mounting
+- **PCB Gerbers:** Upload [`fabrication/FM-1_SD_PCB_gerber.zip`](fabrication/FM-1_SD_PCB_gerber.zip) to JLCPCB (2 layers, `1.6 mm`, ENIG recommended, avoid white solder mask). Changing `R9` from `47 kΩ` to `10 kΩ` is BOM-only (same `0603` pad); existing Gerbers need no regeneration.
+- **Schematic PDF:** [`docs/FM-1_SD_schematic.pdf`](docs/FM-1_SD_schematic.pdf)
+- **Interactive HTML BOM (iBOM):** [**Open live in browser**](https://htmlpreview.github.io/?https://github.com/waynechen16/FM-1-MicroSD-Reader-Module/blob/main/docs/FM-1_SD_ibom.html) · [Download `docs/FM-1_SD_ibom.html`](docs/FM-1_SD_ibom.html) (click any row to highlight pads & check off hand-soldered parts; regenerate with `tools/kicad2ibom.py`).
+- **BOM CSV:** [`fabrication/FM-1_SD_BOM.csv`](fabrication/FM-1_SD_BOM.csv)
 
-See the full illustrated step-by-step guide in **[`docs/INSTALLATION.md`](docs/INSTALLATION.md)** for 3D mechanical diagrams covering:
+<details>
+<summary><strong>View full BOM table (10 line items) &amp; fabrication notes</strong></summary>
 
-1. **Top shell cutout:** Snip a **15 mm × 3.5 mm** front-edge notch (no bezel) using the two built-in protruding ribs directly below the battery header (`电池`) as left/right guides.
-2. **Bottom shell trim:** Trim only the upper protruding section rising above the rim on the single inner U-post immediately right of the center snap-hook.
-3. **Module mounting & wire routing:** Mount the module below the battery header using **1.0 mm double-sided foam tape** (for insulation and exact slot height alignment), routing all six **30 AWG (`< 0.5 mm` OD)** single-core wires through the central **L-shaped RF / EMI Shield Can Slotted Hole**.
+| Ref | Qty | Value | Package | Part | LCSC |
+|---|---|---|---|---|---|
+| `J3` | 1 | microSD socket, push-push | SMD | SOFNG TF-015 | `C113206` |
+| `U1` | 1 | 74LVC1G125 | SOT-23-5 | UMW SN74LVC1G125DBVR | `C7394017` |
+| `Q1` | 1 | BSS138 | SOT-23 | CJ BSS138 | `C78284` |
+| `R4–R8` | 5 | 47 kΩ 1% | 0603 | UNI-ROYAL 0603WAF4702T5E | `C25819` |
+| `R9` | 1 | 10 kΩ 1% | 0603 | UNI-ROYAL 0603WAF1002T5E | `C25804` |
+| `R1` | 1 | 220 Ω 1% | 0603 | UNI-ROYAL 0603WAF2200T5E | `C22962` |
+| `R3` | 1 | 470 Ω 1% | 0603 | UNI-ROYAL 0603WAF4700T5E | `C23179` |
+| `R2` | 1 | 510 Ω 1% | 0603 | UNI-ROYAL 0603WAF5100T5E | `C23193` |
+| `C1` | 1 | 10 µF 10 V X5R | 0603 | Samsung CL10A106KP8NNNC | `C19702` |
+| `C2, C3` | 2 | 100 nF 50 V X7R | 0603 | YAGEO CC0603KRX7R9BB104 | `C14663` |
+
+**Known fabrication notes:**
+- `FM1_SD:TF015` footprint (adapted to match SOFNG TF-015 / EasyEDA `C113206`) is soldered and hardware-verified on Rev 1.0.
+- The KiCad 3D STEP model for `J3` uses `TFP09-2-12B` (visual only). `TF-015` height is `2.0 mm`.
+- Three small `F.SilkS` info lines are `0.5 mm` tall (below JLCPCB's `0.8 mm` rule; 3 known cosmetic DRC `text_height` warnings).
+
+</details>
+
+---
+
+## Mechanical
+
+Only minimal hand-tool case modifications are needed — no decorative bezel or CNC machining:
+
+1. **Top shell cutout:** Directly below the white battery header (`电池`), snip a **15 mm wide × 3.5 mm high** front-edge notch using the two built-in vertical protruding inner ribs as natural left/right guides.
+2. **Bottom shell trim:** On the single inner U-shaped alignment post immediately to the right of the center slotted snap-hook, trim **only the upper protruding section rising above the rim** flush with the rim height.
+3. **Module mounting & slotted-hole routing:** Mount the SD module below the battery header with **1.0 mm double-sided foam tape** (for underside insulation and exact vertical alignment with the 3.5 mm notch), routing all six **30 AWG (`< 0.5 mm` OD)** wires from the front mainboard through the central **L-shaped RF / EMI Shield Can Slotted Hole** into `J4`.
 
 ![Back-side module mounting and 30 AWG slotted-hole wire routing](docs/images/mech_3_module_mounting.png)
 
-## Testing & verification
+👉 **Full step-by-step illustrated guide (all 7 Blender 3D close-ups & pre-closure checklist):** **[`docs/INSTALLATION.md`](docs/INSTALLATION.md)**
 
-### 1. Stock firmware sanity check (no firmware changes)
+---
 
-Because `R4` pulls `LCD /CS` low during reset and `U1` tri-states `MISO` whenever the LCD is selected, the mod is completely transparent to stock firmware:
+## Testing
 
-1. Power on **without** an SD card → confirm normal boot, audio, keys, and clean LCD display.
-2. Insert an SD card and power on → confirm normal boot, clean LCD display, and no abnormal heat on `U1`, `Q1`, or the card.
+### 1. Power-off short check (mandatory)
 
-### 2. Format the microSD card (FAT32 + MBR)
+Before applying power, verify with a multimeter on `J4`:
+- `3V3` ↔ `GND` must **not** short.
+- `CS`, `MOSI`, `SCK`, `MISO` must **not** beep to `GND`.
 
-`m-bootloader` and `m-apps`'s FAT32 driver (`kit/fat.c`) require **FAT32** on an **MBR (Master Boot Record)** partition table (Partition 1). **Do not use exFAT or GPT/GUID** (which causes `CARD IS NOT FAT32`). A 4–32 GB SDHC card is the easiest choice; 64 GB+ SDXC cards also work once explicitly formatted as MBR + FAT32.
+### 2. Stock firmware sanity check (no firmware changes)
 
-On macOS (Terminal — replace `diskX` after checking `diskutil list external`):
+Because the module stays isolated whenever the LCD is active, stock firmware continues to work untouched:
+1. Power on **without** a microSD card → confirm normal boot, audio, keys, and clean LCD display.
+2. Insert a microSD card and power on → confirm normal boot, clean LCD, and no abnormal heat on `U1`, `Q1`, or the card.
+
+### 3. Format the microSD card (FAT32 + MBR)
+
+`m-bootloader` and `m-apps` (`kit/fat.c`) require **FAT32** on an **MBR (Master Boot Record)** partition table (Partition 1). **Do not use exFAT or GPT/GUID** (causes `CARD IS NOT FAT32`). A 4–32 GB SDHC card is easiest; 64 GB+ SDXC cards also work once explicitly formatted as MBR + FAT32.
+
+On macOS (replace `diskX` after checking `diskutil list external`):
 
 ```bash
 diskutil eraseDisk FAT32 FM1CARD MBRFormat /dev/diskX
 ```
 
-Or in **Disk Utility**: View → *Show All Devices* → select the physical SD card device → Erase → Format: **MS-DOS (FAT)**, Scheme: **Master Boot Record**.
+Or in **Disk Utility**: View → *Show All Devices* → select the physical card → Erase → Format: **MS-DOS (FAT)**, Scheme: **Master Boot Record**.
 
-### 3. Non-destructive hardware test from RAM (`usbdisk`, no flash writes)
+### 4. Non-destructive hardware test from RAM (`usbdisk`)
 
-You can verify card detection, SPI clock speed, and CRC-checked read/write stability **without modifying flash** by running `usbdisk.app` directly from RAM via [M-Flasher](https://github.com/jvitkauskas/m-flasher) (`0.9.2+`):
-
-1. Clone and build [`m-apps`](https://github.com/jvitkauskas/m-apps) (needs the `pi32v2-llvm` toolchain).
-2. Insert the formatted microSD card, connect FM-1 over USB-C, and run:
+Verify card detection, SPI clock speed, and CRC-checked read/write stability **without touching flash** using [`m-apps`](https://github.com/jvitkauskas/m-apps) and [`M-Flasher`](https://github.com/jvitkauskas/m-flasher) (`0.9.2+`):
 
 ```bash
 cd m-apps
@@ -108,12 +147,15 @@ make run APP=usbdisk BOARD=fm1 \
   RUN_FLAGS="--timeout 180"
 ```
 
-3. When the FM-1 enters the `usbdisk` screen showing your card capacity, wait for the drive to mount on the computer (on macOS, unplugging and replugging USB-C for ~1 s triggers immediate re-enumeration if it does not appear automatically).
-4. Copy test files onto the drive, then **Eject** the disk on the computer (or press **REC** on the FM-1). `make run` will automatically read the RAM log and print the probed SPI speed and error count.
+1. When the FM-1 enters the `usbdisk` screen showing card capacity, wait for the USB drive to mount (on macOS, unplugging and replugging USB-C for ~1 s triggers immediate re-enumeration if needed).
+2. Copy test files onto the drive, then **Eject** on the host (or press **REC** on the FM-1) to dump the RAM log.
 
-#### Verified Rev 1.0 test log
+**Verified Rev 1.0 result:** Clean lock at **8 MHz SPI**, **~15 MB read/write with 0 CRC errors**, sustained **400–600 KB/s** USB Mass Storage throughput.
 
-Tested on an M-VAVE FM-1 with this Rev 1.0 board (`R9 = 10 kΩ`, `R1 = 220 Ω`, `R2 = 510 Ω`, `R3 = 470 Ω`) and a 32 GB microSDHC card:
+<details>
+<summary><strong>View verified Rev 1.0 <code>usbdisk</code> terminal log</strong></summary>
+
+Tested on an M-VAVE FM-1 with Rev 1.0 (`R9 = 10 kΩ`, `R1 = 220 Ω`, `R2 = 510 Ω`, `R3 = 470 Ω`) and a 32 GB microSDHC card:
 
 ```text
 started by the ROM, LSB 48 MHz
@@ -131,55 +173,34 @@ app_main returned 0
 --- returned 0
 ```
 
-- **Result:** Clean lock at **8 MHz SPI**, **~15 MB total read/write with 0 CRC errors**, sustained **400–600 KB/s** USB Mass Storage throughput.
+</details>
 
-### 4. SD card boot menu (`m-bootloader`)
+---
 
-1. **Back up your full flash first** using M-Flasher.
-2. Install [`m-bootloader`](https://github.com/jvitkauskas/m-bootloader) (v2.2+, bundled in M-Flasher).
-3. Build or copy `/MBOOT/` (`MENU.BIN`, `LAUNCH.BIN`, `APPS/...`) from `m-apps` to the root of the FAT32 card.
-4. Hold **PLAY** while switching on the FM-1. When the bootloader detects the mod and a valid FAT32 card, **`SD CARD`** automatically appears at the top of the recovery menu — press **PLAY** to launch the graphical app picker (`SLOTS`, `USBDISK`, `MP3`, `WIFI`, `UNBRICK`, etc.).
+## Software
+
+Once hardware passes the `usbdisk` test, you can boot firmware slots and apps directly from the microSD card using the open-source FM-1 bootloader ecosystem:
+
+1. **Back up your full flash first** using [`M-Flasher`](https://github.com/jvitkauskas/m-flasher) ([web flasher / docs](https://jvitkauskas.github.io/m-apps/flasher/)).
+2. **Install [`m-bootloader`](https://github.com/jvitkauskas/m-bootloader)** (`v2.2+`, bundled in M-Flasher).
+3. **Prepare the SD card:** Build or copy `/MBOOT/` (`MENU.BIN`, `LAUNCH.BIN`, `APPS/...`) from [`m-apps`](https://github.com/jvitkauskas/m-apps) to the root of your FAT32 card.
+4. **Launch the SD boot menu:** Hold **PLAY** while switching on the FM-1. When the bootloader detects the hardware mod and a valid FAT32 card, **`SD CARD`** automatically appears at the top of the recovery menu — press **PLAY** to open the graphical app picker (`SLOTS`, `USBDISK`, `MP3`, `WIFI`, `UNBRICK`, etc.).
+
+---
 
 ## Repository layout
 
 ```text
 hardware/      KiCad 10 project (schematic, PCB, project libraries FM1_SD.*)
 fabrication/   JLCPCB Gerber zip, Gerber + drill files, BOM CSV
-docs/          Schematic PDF, interactive HTML BOM, 3D PCB renders, and mechanical installation guide (INSTALLATION.md)
+docs/          Schematic PDF, interactive HTML BOM, 3D renders, INSTALLATION.md
 tools/         kicad2ibom.py (regenerates docs/FM-1_SD_ibom.html without pcbnew)
-reference/     Source material: vendor footprints/STEP, socket drawings, reference images, links
+reference/     Vendor footprints/STEP, socket drawings, reference images, links
 ```
 
-Open `hardware/FM-1 SD card module.kicad_pro` in KiCad. The project libraries are referenced via
-`${KIPRJMOD}`, so no global library setup is needed.
+Open `hardware/FM-1 SD card module.kicad_pro` in KiCad — all project libraries use `${KIPRJMOD}`, so no global library setup is required.
 
-## Fabrication
-
-- **PCB:** Upload `fabrication/FM-1_SD_PCB_gerber.zip` to JLCPCB (2 layers, 1.6 mm, ENIG recommended, avoid white solder mask). Changing `R9` from 47 kΩ to 10 kΩ is a BOM-only change (same 0603 footprint); the existing Gerbers require no regeneration.
-- **Assembly:** Hand-soldered; see `fabrication/FM-1_SD_BOM.csv`, or open [`docs/FM-1_SD_ibom.html`](docs/FM-1_SD_ibom.html) in a browser (interactive BOM: click a row to highlight pads and check off placed parts).
-  Regenerate with `tools/kicad2ibom.py` (needs `pip install InteractiveHtmlBom jsonschema`; no KiCad/pcbnew required).
-
-## BOM
-
-| Ref | Qty | Value | Package | Part | LCSC |
-|---|---|---|---|---|---|
-| J3 | 1 | microSD socket, push-push | SMD | SOFNG TF-015 | C113206 |
-| U1 | 1 | 74LVC1G125 | SOT-23-5 | UMW SN74LVC1G125DBVR | C7394017 |
-| Q1 | 1 | BSS138 | SOT-23 | CJ BSS138 | C78284 |
-| R4–R8 | 5 | 47 kΩ 1% | 0603 | UNI-ROYAL 0603WAF4702T5E | C25819 |
-| R9 | 1 | 10 kΩ 1% | 0603 | UNI-ROYAL 0603WAF1002T5E | C25804 |
-| R1 | 1 | 220 Ω 1% | 0603 | UNI-ROYAL 0603WAF2200T5E | C22962 |
-| R3 | 1 | 470 Ω 1% | 0603 | UNI-ROYAL 0603WAF4700T5E | C23179 |
-| R2 | 1 | 510 Ω 1% | 0603 | UNI-ROYAL 0603WAF5100T5E | C23193 |
-| C1 | 1 | 10 µF 10 V X5R | 0603 | Samsung CL10A106KP8NNNC | C19702 |
-| C2, C3 | 2 | 100 nF 50 V X7R | 0603 | YAGEO CC0603KRX7R9BB104 | C14663 |
-
-## Known notes
-
-- **TF-015 footprint verified:** `FM1_SD:TF015` (adapted from TFP09-2-12B to match the SOFNG TF-015 / EasyEDA `C113206` land pattern) has been soldered and verified working on Rev 1.0 hardware.
-- The 3D model in the project is still the TFP09-2-12B STEP (visual only).
-- TF-015 is 2.0 mm tall; size any case slot accordingly.
-- The three small board-info text lines on `F.SilkS` are 0.5 mm high, below JLCPCB's 0.8 mm minimum (3 known DRC `text_height` warnings; cosmetic only).
+---
 
 ## Sources & Credits
 
@@ -188,7 +209,7 @@ This hardware module builds directly on the open-source M-VAVE FM-1 community ec
 - **Original FM-1 SD-card mod concept & prototype wiring:** [r/MVaveFM1 — *Loading firmware from SD card*](https://www.reddit.com/r/MVaveFM1/comments/1xhiryu/loading_firmware_from_sd_card/) (shared LCD SPI1 bus architecture, mainboard tap points `U2 / J12-3 / C82 / C105 / C106`, and series resistor values).
 - **Bootloader, apps, flasher & hardware specification** by **Julius Vitkauskas (`jvitkauskas`)** (MIT License):
   - [`m-bootloader`](https://github.com/jvitkauskas/m-bootloader) — open-source bootloader with native SD card menu support and [hardware/bus specification (`docs/SPEC.md` §11.5)](https://github.com/jvitkauskas/m-bootloader/blob/main/docs/SPEC.md).
-  - [`m-apps`](https://github.com/jvitkauskas/m-apps) — RAM apps and SD launcher (`picker`, `usbdisk`, `slots`, `mp3`, `wifi`, `unbrick`) used for testing and daily use.
+  - [`m-apps`](https://github.com/jvitkauskas/m-apps) — RAM apps and SD launcher (`picker`, `usbdisk`, `slots`, `mp3`, `wifi`, `unbrick`).
   - [`M-Flasher`](https://github.com/jvitkauskas/m-flasher) ([web page](https://jvitkauskas.github.io/m-apps/flasher/)) — flash backup/restore, bootloader installation, and `run-ram` test runner.
   - [`m-card`](https://github.com/jvitkauskas/m-card) — companion FPC interposer microSD board design for the FM-1.
 - **Additional community & tooling references:**
