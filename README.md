@@ -54,7 +54,7 @@ Hold the module component-side up with the microSD slot facing the top edge. The
 ### Practical soldering notes
 
 1. **Measure 3.3 V first:** With the FM-1 powered on, measure `U2 pin 16` against `U2 pin 8 (GND)`. It must read **~3.3 V**. If your board revision reads ~5 V there, tap 3.3 V from another point that has continuity to main MCU pin 28 (`IOVDD`). Power off and disconnect USB/battery before soldering.
-2. **Alternative tap for `J12-3`:** Because `J12` is 0.5 mm pitch, you may prefer tracing `J12-3` to an accessible via or open copper trace (gently scraping solder mask) instead of soldering directly to the FPC leg.
+2. **Soldering `J12 Pin 3` directly (the trickiest joint):** This 0.5 mm pitch FPC leg is the most delicate solder point in the build; soldering directly to the pin is still safer than scraping the ultra-fine traces near the CPU. Apply flux first, pre-tin the 30 AWG wire tip with `< 1 mm` of exposed copper, approach from the outer/bottom edge of the pad (away from the plastic housing) at ~300–320 °C, finish the joint in `< 1 s`, and immediately secure the wire with Kapton tape for strain relief.
 3. **Wire & strain relief:** Keep wires as short as possible (30 AWG or thin magnet wire for the first ~1 cm from delicate pads). Immediately tack wires down with **Kapton tape** to prevent lifting SMD pads, and insulate the back of the SD module before closing the enclosure.
 4. **Power-off short check (mandatory):** Before applying power, check continuity on `J4`:
    - `3V3` ↔ `GND` must **not** short.
