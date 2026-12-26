@@ -5,6 +5,8 @@ It is mounted inside the FM-1 case and hand-wired to tap points on the FM-1 main
 existing LCD SPI bus so the unit can run apps and load firmware slots from a microSD card via
 [`m-bootloader`](https://github.com/jvitkauskas/m-bootloader) and [`m-apps`](https://github.com/jvitkauskas/m-apps).
 
+The entire development workflow — **schematic, PCB layout, Blender 3D drawings, fabrication package, and documentation** — was completed with **Antigravity**, with design reviews conducted through **Claude** via **MCP**.
+
 - **Revision:** 1.0 (2026.11, R9 updated to 10 kΩ in 2026.12)
 - **Status:** **Hardware verified on M-VAVE FM-1** (8 MHz SPI, 15 MB read/write with 0 CRC errors, 400–600 KB/s USB disk, stock LCD & `m-bootloader` SD boot verified)
 - **Tool:** KiCad 10
