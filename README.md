@@ -41,14 +41,16 @@ The SD card borrows the LCD's SPI1 bus:
 
 Hold the module component-side up with the microSD slot facing the top edge. The six `J4` pads run top-to-bottom along the right edge. **Always match the silkscreen labels, not a bare list order:**
 
+![FM-1 Front Mainboard Tap Points](docs/images/front_tap_points_annotated.jpg)
+
 | J4 pad (top → bottom) | Silkscreen | FM-1 mainboard tap point | MCU / LCD signal | Continuity check |
 |---|---|---|---|---|
-| 1 (square) | `CS` | **J12-3** (FPC pin, no cap) | PC7 (LCD `/CS`) | Beeps to J12 pin 3, open to GND |
-| 2 | `MOSI` | **C106** outer pad | PC10 (LCD MOSI) | Beeps to J12 pin 5, open to GND |
+| 1 (square) | `CS` | **J12-3** (3rd pin from right) | PC7 (LCD `/CS`) | Beeps to J12 pin 3, open to GND |
+| 2 | `MOSI` | **C106** upper pin (outer pad) | PC10 (LCD MOSI) | Beeps to J12 pin 5, open to GND |
 | 3 | `GND` | **U2 pin 8** | GND | Beeps to mainboard GND |
-| 4 | `SCK` | **C105** outer pad | PC9 (LCD CLK) | Beeps to J12 pin 4, open to GND |
+| 4 | `SCK` | **C105** lower pin (outer pad) | PC9 (LCD CLK) | Beeps to J12 pin 4, open to GND |
 | 5 | `3V3` | **U2 pin 16** (**measure first**) | +3.3 V | Must read **~3.3 V** powered on |
-| 6 | `MISO` | **C82** outer pad | PC8 (LCD D/C) | Beeps to J12 pin 2, open to GND |
+| 6 | `MISO` | **C82** upper pin (outer pad) | PC8 (LCD D/C) | Beeps to J12 pin 2, open to GND |
 
 ### Practical soldering notes
 
@@ -65,6 +67,16 @@ Hold the module component-side up with the microSD slot facing the top edge. The
 6. **Power-off short check (mandatory):** Before applying power, check continuity on `J4`:
    - `3V3` ↔ `GND` must **not** short.
    - `CS`, `MOSI`, `SCK`, `MISO` must **not** beep to `GND`.
+
+## Enclosure modification & mechanical mounting
+
+See the full illustrated step-by-step guide in **[`docs/INSTALLATION.md`](docs/INSTALLATION.md)** for 3D mechanical diagrams covering:
+
+1. **Top shell cutout:** Snip a **15 mm × 3.5 mm** front-edge notch (no bezel) using the two built-in protruding ribs directly below the battery header (`电池`) as left/right guides.
+2. **Bottom shell trim:** Trim only the upper protruding section rising above the rim on the single inner U-post immediately right of the center snap-hook.
+3. **Module mounting & wire routing:** Mount the module below the battery header using **1.0 mm double-sided foam tape** (for insulation and exact slot height alignment), routing all six **30 AWG (`< 0.5 mm` OD)** single-core wires through the central **L-shaped RF / EMI Shield Can Slotted Hole**.
+
+![Back-side module mounting and 30 AWG slotted-hole wire routing](docs/images/mech_3_module_mounting.png)
 
 ## Testing & verification
 
@@ -139,7 +151,7 @@ app_main returned 0
 ```text
 hardware/      KiCad 10 project (schematic, PCB, project libraries FM1_SD.*)
 fabrication/   JLCPCB Gerber zip, Gerber + drill files, BOM CSV
-docs/          Schematic PDF, interactive HTML BOM, PCB renders
+docs/          Schematic PDF, interactive HTML BOM, 3D PCB renders, and mechanical installation guide (INSTALLATION.md)
 tools/         kicad2ibom.py (regenerates docs/FM-1_SD_ibom.html without pcbnew)
 reference/     Source material: vendor footprints/STEP, socket drawings, reference images, links
 ```
