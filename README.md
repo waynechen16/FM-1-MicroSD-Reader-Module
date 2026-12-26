@@ -12,6 +12,17 @@ The entire development workflow — **schematic, PCB layout, Blender 3D drawings
 - **Status:** **Hardware verified on M-VAVE FM-1** — 8 MHz SPI, ~15 MB read/write with 0 CRC errors, 400–600 KB/s USB Mass Storage, stock LCD & `m-bootloader` SD boot verified
 - **ECAD Tool:** KiCad 10
 
+> [!CAUTION]
+> **Proceed at your own risk — advanced micro-soldering & permanent case modification required.**
+>
+> This is an unofficial DIY hardware modification and is **not affiliated with or supported by M-VAVE**. Opening the unit and performing this mod will **void your warranty** and carries real risk of **permanently damaging your FM-1**, including:
+> - **Fine-pitch micro-soldering (`0.5 mm` pitch `J12` FPC connector & tiny `0402/0603` SMD pads):** Excessive heat, solder bridges, or lifted pads/traces can permanently disable the LCD or mainboard.
+> - **Electrical & Li-Po battery hazards:** Always **disconnect USB and unplug the internal 3.7 V Li-Po battery** before soldering or cutting. Verify the `3.3 V` rail before wiring and check for shorts before re-applying power (mainboard revisions may vary).
+> - **Irreversible enclosure cuts:** Snipping the top shell notch and trimming the bottom shell post are permanent mechanical modifications.
+> - **Firmware / flash risk:** Installing a custom bootloader or flashing firmware slots carries bricking risk — always create a full flash backup first.
+>
+> All schematics, PCB files, Gerber packages, 3D diagrams, and instructions are provided **"as is" without warranty of any kind**. You assume full responsibility for any hardware damage, data loss, or injury resulting from attempting this modification.
+
 ![FM-1 SD Card Module 3D Render (Hero)](docs/images/pcb_3d_hero.png)
 
 | microSD slot view | Top-down view |

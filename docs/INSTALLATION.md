@@ -1,5 +1,8 @@
 # FM-1 SD Card Module — Enclosure Modification, Mounting & Wiring Guide
 
+> [!WARNING]
+> **DIY Mod — Proceed at Your Own Risk:** This installation involves fine-pitch (`0.5 mm`) micro-soldering and permanent cuts to the FM-1 enclosure. Always disconnect USB and unplug the internal 3.7 V Li-Po battery before starting. See the full disclaimer in [`README.md`](../README.md#overview).
+
 This illustrated step-by-step guide covers the **mechanical enclosure modifications**, **1.0 mm foam-tape module mounting**, and **30 AWG slotted-hole wire routing** used to install the **FM-1 SD Card Module** cleanly inside the **M-VAVE FM-1** pocket synthesizer.
 
 All 3D mechanical diagrams were rendered in Blender Cycles using the true-scale `FM-1 SD Card Module` (`32.5 × 20.0 mm`) 3D PCB model and accurate internal features of the FM-1 top and bottom shells.
