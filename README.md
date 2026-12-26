@@ -10,7 +10,11 @@ existing LCD SPI bus so the unit can run apps and load firmware slots from a mic
 - **Status:** **Hardware verified on M-VAVE FM-1** (8 MHz SPI, 15 MB read/write with 0 CRC errors, 400–600 KB/s USB disk, stock LCD & `m-bootloader` SD boot verified)
 - **Tool:** KiCad 10
 
-![PCB top](docs/images/pcb_top.png)
+![FM-1 SD Card Module 3D Render (Hero)](docs/images/pcb_3d_hero.png)
+
+| microSD slot view | Top-down view |
+|---|---|
+| ![microSD slot 3D render](docs/images/pcb_3d_slot.png) | ![Top-down 3D render](docs/images/pcb_3d_top.png) |
 
 ## How it works
 
