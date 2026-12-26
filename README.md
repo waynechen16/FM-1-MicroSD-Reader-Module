@@ -60,7 +60,7 @@ Hold the module component-side up with the microSD slot facing the top edge (`J4
 
 **Practical soldering notes:**
 1. **Measure 3.3 V first:** Power on the FM-1 and verify `U2 Pin 16` reads **~3.3 V** against `U2 Pin 8 (GND)` (if a board revision reads ~5 V, tap a 3.3 V point with continuity to MCU pin 28 `IOVDD`). Disconnect USB and battery before soldering.
-2. **Soldering `J12 Pin 3` directly (the trickiest joint):** This `0.5 mm` pitch FPC leg is the most delicate solder point in the build; soldering directly to the pin is still safer than scraping the ultra-fine traces near the CPU. Apply flux first, pre-tin the 30 AWG wire tip with `< 1 mm` of exposed copper, approach from the outer/bottom edge of the pad (away from the plastic housing) at ~300–320 °C, finish the joint in `< 1 s`, and immediately secure the wire with Kapton tape for strain relief.
+2. **Soldering `J12 Pin 3` directly (the trickiest joint):** This `0.5 mm` pitch FPC leg is the most delicate solder point in the build; soldering directly to the pin is still safer than scraping the ultra-fine traces near the CPU. Apply flux first, pre-tin the 30 AWG wire tip with `< 1 mm` of exposed copper, approach from the outer/bottom edge of the pad (away from the plastic housing) at ~300–320 °C, finish the joint in `< 1 s`, and immediately secure the wire with Kapton tape for strain relief. Afterwards, clean the LCD FPC gold fingers and `J12` slot with IPA if any flux wicked in (oily flux film on the contacts can cause intermittent blank screens while the backlight stays on).
 3. **Wire & strain relief:** Use **30 AWG single-core wire (`< 0.5 mm` OD)**, tack wires immediately with Kapton tape to protect SMD pads, and insulate the back of the SD module before closing the enclosure.
 
 ### Fabrication & BOM
@@ -184,7 +184,15 @@ Once hardware passes the `usbdisk` test, you can boot firmware slots and apps di
 1. **Back up your full flash first** using [`M-Flasher`](https://github.com/jvitkauskas/m-flasher) ([web flasher / docs](https://jvitkauskas.github.io/m-apps/flasher/)).
 2. **Install [`m-bootloader`](https://github.com/jvitkauskas/m-bootloader)** (`v2.2+`, bundled in M-Flasher).
 3. **Prepare the SD card:** Build or copy `/MBOOT/` (`MENU.BIN`, `LAUNCH.BIN`, `APPS/...`) from [`m-apps`](https://github.com/jvitkauskas/m-apps) to the root of your FAT32 card.
-4. **Launch the SD boot menu:** Hold **PLAY** while switching on the FM-1. When the bootloader detects the hardware mod and a valid FAT32 card, **`SD CARD`** automatically appears at the top of the recovery menu — press **PLAY** to open the graphical app picker (`SLOTS`, `USBDISK`, `MP3`, `WIFI`, `UNBRICK`, etc.).
+4. **Launch the SD boot menu:** Hold **PLAY** while switching on the FM-1. When the bootloader detects the hardware mod and a valid FAT32 card, **`SD CARD`** automatically appears at the top of the recovery menu — press **PLAY** to open the graphical `m-apps` launcher (`Hello`, `MIDI Player`, `MP3 Player`, `Slots`, `Tone`, `USBDISK`, `WIFI`, `UNBRICK`, etc.).
+
+| 1. Hold `PLAY` at boot → `M-BOOTLOADER` (`> SD CARD`) | 2. `m-apps` launcher (`Hello`, `MIDI Player`, `MP3 Player`) |
+|---|---|
+| ![M-BOOTLOADER SD CARD menu](docs/images/sd_1_bootloader.jpg) | ![m-apps launcher page 1](docs/images/sd_2_mapps_1.jpg) |
+
+| 3. `m-apps` launcher (`Slots` firmware switcher) | 4. `Slots` — swap firmware images directly from microSD |
+|---|---|
+| ![m-apps launcher Slots](docs/images/sd_3_mapps_slots.jpg) | ![Slots firmware list](docs/images/sd_4_slots_list.jpg) |
 
 ---
 
