@@ -20,10 +20,16 @@
 - JLCPCB PCB capabilities (silkscreen: min text height 0.8 mm, stroke 0.15 mm): https://jlcpcb.com/capabilities/pcb-capabilities
 
 ## FM-1 firmware / bootloader tools
-- M-Flasher: https://jvitkauskas.github.io/m-apps/flasher/
-- m-bootloader (REC = download mode, PLAY = recovery menu): https://github.com/jvitkauskas/m-bootloader
+- M-Flasher (web): https://jvitkauskas.github.io/m-apps/flasher/
+- M-Flasher (repo & CLI): https://github.com/jvitkauskas/m-flasher
 - M-Flasher usage: https://github.com/jvitkauskas/m-flasher/blob/main/docs/usage.md
+- m-bootloader (REC = download mode, PLAY = recovery menu, v2.2+ SD card menu): https://github.com/jvitkauskas/m-bootloader
+- m-apps (picker launcher, usbdisk, slots, mp3, wifi, unbrick): https://github.com/jvitkauskas/m-apps
+- m-card (FPC interposer microSD design for FM-1): https://github.com/jvitkauskas/m-card
 - FM-1 rescue (M-Flasher, Unbricker, FM-1 Transporter): https://thefirmwarehub.com/tools/rescue/
+
+## Tooling
+- InteractiveHtmlBom (used by `tools/kicad2ibom.py`): https://github.com/openscopeproject/InteractiveHtmlBom
 
 ## Parts
 - 74LVC1G125: TI SN74LVC1G125 – https://www.ti.com/product/SN74LVC1G125
