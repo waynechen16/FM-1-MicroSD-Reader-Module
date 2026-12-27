@@ -9,7 +9,7 @@ A compact microSD card add-on board for the **M-VAVE FM-1** pocket FM synthesize
 The entire development workflow — **schematic, PCB layout, Blender 3D drawings, fabrication package, and documentation** — was completed with **Antigravity**, with design reviews conducted through **Claude** via **MCP**.
 
 - **Revision:** 1.0 (2026.11; `R9` updated to `10 kΩ` in 2026.12)
-- **Status:** **Hardware verified on M-VAVE FM-1** — 8 MHz SPI, ~15 MB read/write with 0 CRC errors, 400–600 KB/s USB Mass Storage, stock LCD & `m-bootloader` SD boot verified
+- **Status:** **Hardware verified on M-VAVE FM-1** — 8 MHz SPI, ~15 MB read/write with 0 CRC errors, 400–600 KB/s USB Mass Storage, stock LCD, `m-bootloader` SD boot, and 3+ hours continuous `InfeKt-FM1` burn-in verified
 - **ECAD Tool:** KiCad 10
 
 > [!CAUTION]
@@ -70,9 +70,18 @@ Hold the module component-side up with the microSD slot facing the top edge (`J4
 | 6 | `MISO` | **`C82` upper pin** | `PC8` (LCD D/C) |
 
 **Practical soldering notes:**
-1. **Measure 3.3 V first:** Power on the FM-1 and verify `U2 Pin 16` reads **~3.3 V** against `U2 Pin 8 (GND)` (if a board revision reads ~5 V, tap a 3.3 V point with continuity to MCU pin 28 `IOVDD`). Disconnect USB and battery before soldering.
-2. **Soldering `J12 Pin 3` directly (the trickiest joint):** This `0.5 mm` pitch FPC leg is the most delicate solder point in the build; soldering directly to the pin is still safer than scraping the ultra-fine traces near the CPU. Apply flux first, pre-tin the 30 AWG wire tip with `< 1 mm` of exposed copper, approach from the outer/bottom edge of the pad (away from the plastic housing) at ~300–320 °C, finish the joint in `< 1 s`, and immediately secure the wire with Kapton tape for strain relief. Afterwards, clean the LCD FPC gold fingers and `J12` slot with IPA if any flux wicked in (oily flux film on the contacts can cause intermittent blank screens while the backlight stays on).
-3. **Wire & strain relief:** Use **30 AWG single-core wire (`< 0.5 mm` OD)**, tack wires immediately with Kapton tape to protect SMD pads, and insulate the back of the SD module before closing the enclosure.
+1. **Measure 3.3 V first:** Power on the FM-1 and verify `U2 Pin 16` reads **~3.3 V** against `U2 Pin 8 (GND)` (if a board revision reads ~5 V, tap a 3.3 V point with continuity to MCU pin 28 `IOVDD`). Disconnect USB and battery before soldering, and double-check `3V3` / `GND` polarity before powering on (reversing power on `J4` can silently damage `U1` `74LVC1G125` and cause intermittent SD read errors).
+2. **Tapping `J12 Pin 3` (`PC7`, the trickiest joint):** `J12` is a delicate `0.5 mm` pitch FPC connector — **be extremely careful not to overheat it**. If you prefer not to touch `J12` directly, **gently scraping the solder mask off an accessible section of the `PC7` trace (with microscope/magnification and immediate Kapton strain relief)** is also a viable alternative to avoid heating the FPC housing altogether. If soldering directly to `J12 Pin 3`: apply flux first, pre-tin the 30 AWG wire tip with `< 1 mm` of exposed copper, approach from the outer/bottom edge of the pad (away from the plastic housing) at ~300–320 °C, finish in `< 1 s`, and immediately tack the wire down with Kapton tape.
+3. **Wire & strain relief:** Use **30 AWG single-core wire (`< 0.5 mm` OD)**, keep all six wires short (`~5–7 cm` total) and neatly taped flat with **Kapton tape** (never use hot glue on fine-pitch joints), and insulate the back of the SD module before closing the enclosure.
+
+### Display sensitivity, SPI interference & `J12` cautions
+
+Because the 240 × 240 ST7789 display shares the high-speed SPI1 bus (`SCK`, `MOSI`, `D/C`, `/CS`) and receives one-way writes from the MCU, **display signal integrity and `J12` mechanical health cannot be overlooked**:
+
+- **Interference & wire length matter:** Long excess flying-wire loops (`15–20 cm`) or routing SPI wires directly over the **CPU and 24 MHz crystal** can inject ringing/crosstalk into the LCD bus — manifesting as **garbled partial UI blocks**, periodic screen resets, or **sudden blank screens (backlight still ON) requiring a reboot**. Keep all six wires (including `GND` as the return path) as short as practical (`~5–7 cm`) and routed away from the CPU and crystal.
+- **Protect `J12` and the fragile LCD FPC ribbon:** Overheating `J12` softens its thermoplastic wall and weakens internal contact spring tension, causing screen flickering whenever the ribbon shifts slightly. Avoid repeatedly unplugging or bending the thin LCD FPC ribbon — the ribbon fatigues easily and is bonded to the LCD panel (matching replacement panels can be difficult to source). Avoiding heat on `J12` altogether (by tapping a scraped `PC7` trace instead) is worth considering if you are comfortable with trace micro-rework.
+- **Keep `J12` spotless — and keep IPA away from the LCD:** Clean all flux residue between `J12` pins under magnification (**fresh flux** leaves an insulating oil film on FPC gold fingers, while **charred/carbonized flux** becomes semi-conductive across `0.5 mm` pins and triggers random screen corruption). Always **remove and move the LCD ribbon away** before using **sparingly dampened** IPA — liquid alcohol wicking down the ribbon into the LCD seam will seep into the backlight diffuser films and leave dark cloudy patches that take days to dry.
+- **Do not use hot glue on solder joints or near `J12`:** Hot glue adds thickness that gets compressed when closing the enclosure, creeps slightly as the board warms up, and traps flux — use thin **Kapton tape** (`0.05 mm`) for strain relief instead.
 
 ### Fabrication & BOM
 

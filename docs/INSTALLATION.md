@@ -14,7 +14,7 @@ All 3D mechanical diagrams were rendered in Blender Cycles using the true-scale 
 - **Flush cutters / small pliers:** Used to snip the top-shell front-edge notch and trim one protruding U-post inside the bottom shell (no decorative bezel or CNC machining required).
 - **1.0 mm thick double-sided foam tape:** **1.0 mm thickness is recommended** — it simultaneously provides electrical insulation under the module and sets the exact Z-height so the microSD slot aligns naturally with the top-shell cutout.
 - **6 × 30 AWG single-core hookup wire (`< 0.5 mm` OD):** Thin single-core wire passes easily through the mainboard's existing RF/EMI shield slotted hole and lies flat without getting pinched during reassembly.
-- **Kapton / insulating tape:** Used to tack down the 30 AWG wire bundle flat against the mainboard.
+- **Kapton / insulating tape:** Used to tack down the 30 AWG wire bundle flat against the mainboard (**do not use hot glue** on fine-pitch joints or near `J12`, as case pressure and thermal creep can stress pads and connectors).
 
 ---
 
@@ -33,7 +33,7 @@ Solder the six **30 AWG (`< 0.5 mm` OD)** single-core wires to the front side of
 | `J4-5` | `3V3` | **`U2` Pin 16** (top-left pin of `U2`, verify 3.3 V first) | +3.3 V supply |
 | `J4-6` | `MISO` | **`C82` upper pin** (non-GND side) | `PC8` (LCD D/C) |
 
-> **Why route through the L-shaped slotted hole?** Passing the wire bundle through the existing interior PCB slot avoids wrapping wires around the outer board perimeter, completely preventing pinched or severed wires against the enclosure walls and screw bosses when closing the case.
+> **Routing & interference tip:** Passing the wire bundle through the existing interior PCB slot avoids wrapping wires around the outer board perimeter (preventing pinched wires when closing the case). Keep all six wires short (`~5–7 cm` total, including `GND`) and route them **away from the CPU and 24 MHz crystal** to prevent high-speed SPI interference on the display. Minimize bending/re-seating the fragile LCD FPC ribbon, and keep IPA away from the LCD seam when cleaning flux around `J12`.
 
 ---
 
@@ -89,8 +89,9 @@ Solder the six **30 AWG (`< 0.5 mm` OD)** single-core wires to the front side of
 - [ ] Top shell front edge notched **15 mm wide × 3.5 mm high** cleanly between the two protruding reference ribs directly below the battery header.
 - [ ] Bottom shell U-post immediately right of the center snap-hook has **only its protruding upper section** trimmed flush with the rim.
 - [ ] SD module secured below the battery header with **1.0 mm double-sided foam tape**; microSD card inserts and ejects smoothly through the notch without rubbing.
-- [ ] All 6 × 30 AWG (`< 0.5 mm` OD) wires pass through the central **L-shaped RF / EMI Shield Can Slotted Hole** and are taped flat clear of screw bosses and snap-hooks.
-- [ ] Power-off multimeter continuity check passed: `3V3` ↔ `GND` is open, and `CS`, `MOSI`, `SCK`, `MISO` are all open to `GND`.
+- [ ] All 6 × 30 AWG (`< 0.5 mm` OD) wires are kept short (`~5–7 cm`), routed away from the CPU and 24 MHz crystal through the central **L-shaped RF / EMI Shield Can Slotted Hole**, and taped flat with **Kapton tape** (no hot glue).
+- [ ] `J12` pins are completely free of charred or oily flux residue, and the LCD FPC ribbon is seated straight without excessive bending.
+- [ ] Power-off multimeter continuity & polarity check passed: `3V3` ↔ `GND` is open and correct polarity is verified (`J4-5 = 3V3`, `J4-3 = GND`), and `CS`, `MOSI`, `SCK`, `MISO` are all open to `GND`.
 
 ---
 
